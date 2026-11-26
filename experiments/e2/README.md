@@ -1,10 +1,10 @@
 # e2: tracking and persistence on a recorded QuRL run
 
-Does INT8 re-quantization at every weight sync follow the FP32 master weights as predicted in Section 5, "What re-quantization does to small updates"? One instrumented run of the GSM8K PPO experiment's QuRL INT8 arm R3 (seed 1, 435 steps) records the weights VeRL syncs into the INT8 rollout engine. Three frozen, pre-registered analyses test Assumption U and the tracking propositions on the models' BF16 checkpoints, on the recorded weights and in policy space, and two exploratory simulations study BF16 storage. The paper reports the outcome in Section 6.3 and Appendix C.5.
+Does INT8 re-quantization at every weight sync follow the FP32 master weights as predicted in Section 5, "Re-quantized weights track small updates"? One instrumented run of the GSM8K PPO experiment's QuRL INT8 arm R3 (seed 1, 435 steps) records the weights VeRL syncs into the INT8 rollout engine. Three frozen, pre-registered analyses test Assumption U and the tracking propositions on the models' BF16 checkpoints, on the recorded weights and in policy space, and two exploratory simulations study BF16 storage. The paper reports the outcome in Section 6.3 and Appendix C.5.
 
 | | |
 |---|---|
-| **Paper** | Section 6.3, Tracking and persistence over a full run (Figure "The instrumented run"); Appendix C.5, Tracking and persistence run (Table "Pre-registered tests of the tracking theory"); Appendix F, Pre-registrations (paragraph "Tracking") |
+| **Paper** | Section 6.3, Tracking and persistence over a full run (Figure 1); Appendix C.5, Tracking and persistence run (Table 9, "Registered tracking tests"); Appendix F, Pre-registrations (paragraph "Update tracking") |
 | **Hardware** | One H100 NVL (94 GB): 4.5 h for the run, which writes about 35 GB of records (Appendix C.1, Table "Compute per experiment"). `e2_static.py`, `e2_dynamic.py` and the simulations run on a CPU; `e2_policy.py` uses the GPU if there is one |
 | **Software** | venv `verl` (`setup.sh verl --critic-patch`): VeRL v0.9.1, vLLM 0.24.0, torch 2.11.0+cu130, transformers 5.9.0, SDPA attention; the run records its stack in `env.txt`. The analyses run in the same venv; the simulations need only torch |
 
@@ -28,7 +28,7 @@ Does INT8 re-quantization at every weight sync follow the FP32 master weights as
 |---|---|---|
 | U1 | share of \|φ\| ≥ 0.45 over 0.10, in [0.95, 1.05] (`e2_static.py`: per projection type and model; `e2_dynamic.py`: at every full-dump sync) | Assumption U (Section 5) |
 | U2 | largest deviation of the 40 bin densities for codes \|c\| ≤ 15, at most 0.05 (likewise) | Assumption U |
-| Lemma 1 | share of rows with σ/Δ < 1 (`e2_static.py`), against the bound in Appendix C.5's table | Lemma 3, When U holds (Appendix A) |
+| Lemma 1 | share of rows with σ/Δ < 1 (`e2_static.py`), against the bound in Appendix C.5's table | Lemma 3 (Appendix A.2) |
 | P3 | max \|e<sub>k</sub> − e<sub>0</sub>\| / max(Δ<sub>k</sub>, Δ<sub>0</sub>) ≤ 1, at every full-dump sync after the first | Proposition 1, bounded lag |
 | P4a, P4a′ | flip share over prediction, F/P in [0.90, 1.10]: all elements, for the pairs from sync 65 on (P4a); without sync 1's exact ties, for every pair (P4a′) | Proposition 2, one-step capture |
 | P4b | calibration slope in [0.90, 1.10], every pair | Proposition 2 |
@@ -111,7 +111,7 @@ The RL run itself writes the GSM8K PPO layout in `experiments/s3/results/<tag>/`
 
 The commands under Run it write every report. What the paper takes from them:
 
-- **Table "Pre-registered tests of the tracking theory"** (Appendix C.5). Checkpoint rows: `static.txt`, columns `boundary/U` (U1), `dev |c|<=15` (U2) and `rows s/D<1` (Lemma 3's condition), over 7 projection types × 3 models. Master-weight rows: the block "Decision rules (pre-registered)" of `dynamic.txt`, one PASS or FAIL line per rule and sync or pair (88 lines for the 435-step run). Policy-space rows: the same block of `policy.txt` (22 lines).
+- **Table 9, "Registered tracking tests"** (Appendix C.5). Checkpoint rows: `static.txt`, columns `boundary/U` (U1), `dev |c|<=15` (U2) and `rows s/D<1` (Lemma 3's condition), over 7 projection types × 3 models. Master-weight rows: the block "Decision rules (pre-registered)" of `dynamic.txt`, one PASS or FAIL line per rule and sync or pair (88 lines for the 435-step run). Policy-space rows: the same block of `policy.txt` (22 lines).
 - **Section 6.3.** In `dynamic.txt`: the capture slopes of the five one-step pairs (column `capture`), the row samples' correlation against its prediction at the last sync (line P6c) and the partial sums of RTN, stochastic rounding and error feedback in units of the first Δ (line P7). In `policy.txt`: the cumulative slope over the whole run (pair 1-436) and the probe tokens' mismatch by sync (line "mean |log mu - log pi| by sync").
 - **Figure "The instrumented run".** `python -P paper/figures/fig_e2.py` (needs matplotlib) draws it from `experiments/e2/results/e2_r3_s1/dynamic.json` (the binned correlations and the capture slopes) and `experiments/e2/results/bf16_update_sim.txt` (the simulated capture slopes), into `paper/figures/fig_e2.pdf`.
 - **Late accuracy** (Appendix C.5): the mean of VeRL's validations at steps 319-435 (`val-core/openai/gsm8k/acc/mean@1`, listed in the run's `summary.txt`). The paper compares it with the GSM8K PPO experiment's R3 run with seed 1, which has no tap ([s3](../s3/README.md)).

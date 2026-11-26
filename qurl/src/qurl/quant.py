@@ -6,8 +6,8 @@ activations it gives one per token (qurl.fakequant). It is symmetric, with scale
 round-half-even(x / scale) clamped to +-127.
 
 The quantizer is homogeneous: rescaling a row by c > 0 rescales its scale by c and leaves its codes unchanged, exactly
-when c is a power of two and up to FP32 rounding otherwise. The theory note (latex/p1_uaq_and_update_tracking.tex,
-Theorem 1) works out what this means for UAQ.
+when c is a power of two and up to FP32 rounding otherwise. The paper's Theorem 1 works out what this means for
+UAQ.
 """
 from __future__ import annotations
 

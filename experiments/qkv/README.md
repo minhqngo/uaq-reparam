@@ -9,7 +9,7 @@ The test is pre-registered: its decision rules are below, and its analysis, `qkv
 
 | | |
 |---|---|
-| **Paper** | Section 6.1, "UAQ leaves quantized rollouts unchanged"; Appendix C.2, "Q/K/V weights alone (pre-registered)" and Table "UAQ with INT8 W8A8 on the Q/K/V weights alone" (the addendum is the follow-up in its "s = 2" item); registration in Appendix F. |
+| **Paper** | Section 6.1, "INT8 rollouts match exactly at s = 2"; Appendix C.2, "Registered test of Q/K/V alone" and Table 7 ("Registered UAQ test with INT8 W8A8 on Q/K/V alone"); the addendum is the follow-up in its "Exactness at s = 2" item; registration in Appendix F ("Q/K/V-only test"). |
 | **Hardware** | One H100 NVL (94 GB). Per model, 6–9 min for stage A and 20–29 min for its ten draws; 8 min for the addendum (Appendix C.1, Table "Compute per experiment"). |
 | **Software** | S1's environments: venv `qurl` (Python 3.12, vLLM 0.33.0, torch 2.14.0+cu132) for scoring, UAQ checkpoints, the checks and the analyses; venv `llmc` (llm-compressor 0.15.0) for the INT8 checkpoints; both from `bash experiments/common/setup.sh venvs`. `qkv_analysis.py` needs numpy, `eager_analysis.py` only the standard library. |
 
@@ -157,14 +157,14 @@ Where the paper's numbers come from (in `qkv_analysis.txt` unless stated):
 
 | Paper | Report and line |
 |---|---|
-| Table "UAQ with INT8 W8A8 on the Q/K/V weights alone": ratios UAQ / original at s = 1.5 with 95% CIs and verdicts, mean \|Δlog p\| and KL (k3) | per model, "s = 1.5 (registered)", rows `mad` and `k3`; the Summary at the end |
+| Table 7 ("Registered UAQ test with INT8 W8A8 on Q/K/V alone"): ratios UAQ / original at s = 1.5 with 95% CIs and verdicts, mean \|Δlog p\| and KL (k3) | per model, "s = 1.5 (registered)", rows `mad` and `k3`; the Summary at the end |
 | same table: the Q/K/V share of the whole-model mismatch | per model, "descriptive", "share of S1's whole-model INT8 mismatch carried by Q/K/V-only INT8", `mad` |
 | same table: the whole-model ratio on QuRL's account | "descriptive", "QuRL's account for the whole model", `mad` |
 | same table: against the draws | "re-rounding draws", the verdict of the `mad` lines; the draws' mean |
 | Section 6.1: the Q/K/V share of the linear weights | `<tag>/int8_qkv_build.jsonl`, `qkv_share_of_linear_weights` (`lm_head` excluded) |
 | "Setup": Q/K/V codes and scales identical to the whole-model ones; only the Q/K/V layers quantized; the CUTLASS kernel in every INT8 engine | the "checks:" line per model (from `int8_qkv_same.txt`, `int8_qkv_check.txt` and `kernels.txt`) |
-| "s = 2": the stored checkpoints exact; the log-probabilities exact, not exact or masked | per model, "s = 2 exactness (registered)" |
-| "s = 2": the follow-up with torch.compile and CUDA graphs off | `eager/eager_analysis.txt`: the verdict per model and format, and the compiled-variant reading |
+| "Exactness at s = 2": the stored checkpoints exact; the log-probabilities exact, not exact or masked | per model, "s = 2 exactness (registered)" |
+| "Exactness at s = 2": the follow-up with torch.compile and CUDA graphs off | `eager/eager_analysis.txt`: the verdict per model and format, and the compiled-variant reading |
 
 The post-hoc observation in the "s = 2" item, that every difference lies in the first three of the 512 responses submitted to the engine, was computed from the score files; no script for it is included. Without `--shuffle`, the scorer submits the responses in the order of `responses.json` and stores their log-probabilities in that order, so these are the first three entries of each score file.
 

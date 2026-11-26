@@ -4,7 +4,7 @@ Code for the paper *Update-Aware Quantization Is an Optimizer Reparameterization
 
 QuRL (Li et al., ICLR 2026, [arXiv:2602.13953](https://arxiv.org/abs/2602.13953)) trains language models with reinforcement learning from INT8 or FP8 rollouts, and proposes Update-Aware Quantization (UAQ): divide the query, key and value weights by s and multiply the preceding normalization gain by s, to reduce quantization error s-fold and amplify updates s-fold. The paper shows that:
 
-- UAQ leaves every absmax-scaled quantized rollout unchanged (Theorem 1), so it cannot reduce quantization error;
+- UAQ leaves absmax-scaled quantized rollouts unchanged when the scales are recomputed from the rescaled tensors and can represent s (Theorem 1), so there it cannot reduce quantization error;
 - training with UAQ equals training without it at per-group optimizer settings (Theorem 2), so its effects are an optimizer reparameterization, chiefly larger learning rates on Q/K/V;
 - re-quantized rollouts track small weight updates in expectation, and the rounding error persists (Section 5).
 

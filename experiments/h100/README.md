@@ -1,6 +1,6 @@
 # h100 (S1): rollout invariance on vLLM's quantized kernels
 
-Does UAQ change the rollout policy that vLLM's quantized kernels serve? S1 samples 512 GSM8K responses per model from the BF16 original and teacher-forces every response token under the original and UAQ checkpoints (s = 2 and 1.5), in BF16, two vLLM FP8 modes and INT8 W8A8. It tests Theorem 1 (Invariance) of Section 3, "UAQ is invisible to absmax quantizers"; the results are in Section 6.1, "UAQ leaves quantized rollouts unchanged", and Appendix C.2.
+Does UAQ change the rollout policy that vLLM's quantized kernels serve? S1 samples 512 GSM8K responses per model from the BF16 original and teacher-forces every response token under the original and UAQ checkpoints (s = 2 and 1.5), in BF16, two vLLM FP8 modes and INT8 W8A8. It tests Theorem 1 (Invariance) of Section 3, "UAQ preserves the quantized forward pass"; the results are in Section 6.1, "INT8 rollouts match exactly at s = 2", and Appendix C.2.
 
 | | |
 |---|---|

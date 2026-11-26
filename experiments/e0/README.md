@@ -1,10 +1,10 @@
 # e0: the rollout tests' scorer and checkpoint scripts, and E0
 
-The Python scripts in this folder do the work of the rollout tests: S1, the rollout-invariance test of Section 6.1, "UAQ leaves quantized rollouts unchanged" ([h100/](../h100/README.md)), and the Q/K/V-only test ([qkv/](../qkv/README.md)); X6 and X7 ([rev/](../rev/README.md)) call them too. They are the teacher-forced scorer, the UAQ and INT8 W8A8 checkpoint writers, the INT8 code check and the identity summary. The folder also keeps the drivers of E0, an earlier run of the same test, as they ran. The paper does not use E0's outputs.
+The Python scripts in this folder do the work of the rollout tests: S1, the rollout-invariance test of Section 6.1, "INT8 rollouts match exactly at s = 2" ([h100/](../h100/README.md)), and the Q/K/V-only test ([qkv/](../qkv/README.md)); X6 and X7 ([rev/](../rev/README.md)) call them too. They are the teacher-forced scorer, the UAQ and INT8 W8A8 checkpoint writers, the INT8 code check and the identity summary. The folder also keeps the drivers of E0, an earlier run of the same test, as they ran. The paper does not use E0's outputs.
 
 | | |
 |---|---|
-| **Paper** | Through S1: Section 6.1; Appendix C.2, Table "UAQ on vLLM's quantized kernels". Through the Q/K/V-only test: Appendix C.2, Table "UAQ with INT8 W8A8 on the Q/K/V weights alone". E0 is not used. |
+| **Paper** | Through S1: Section 6.1; Appendix C.2, Table 6 ("UAQ on vLLM's quantized kernels"). Through the Q/K/V-only test: Appendix C.2, Table 7 ("Registered UAQ test with INT8 W8A8 on Q/K/V alone"). E0 is not used. |
 | **Hardware** | The scorer needs a GPU; the paper's runs used one H100 NVL (94 GB), on which all of S1 takes 14–18 min per model (Appendix C.1, Table "Compute per experiment"). `analyze_e0.py` needs only numpy. |
 | **Software** | venv `qurl` (Python 3.12, vLLM 0.33.0, torch 2.14.0+cu132) for the scorer, the UAQ checkpoints and the code check; venv `llmc` (llm-compressor 0.15.0) for `make_int8_w8a8.py`; both from `bash experiments/common/setup.sh venvs`. X7 runs the scorer unchanged on vLLM 0.24 (venv `verl`). |
 
