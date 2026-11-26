@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# outputs the experiments write inside the checkout, except the rollout tests' responses, which ship
+experiments/*/results/*
+!experiments/h100/results/*/
+experiments/h100/results/*/*
+!experiments/h100/results/*/responses.json
+experiments/*/ckpt/
+experiments/rev/tmp/
+*.pt

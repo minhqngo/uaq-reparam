@@ -1,0 +1,20 @@
+--- as-run/q_s3_seeds45_dry
++++ new/q_s3_seeds45_dry
+@@ -1,6 +1,6 @@
+ == stdout
+-[<DATE>] R4/R5 seeds 4-5 for H1: 4 runs, 435 steps each, s = 1.5, base lr 1e-6
+-[<DATE>] uaq_queue.sh has exited and the GPU is free
++[<DATE>] UAQ queue (seeds45): 4 runs, 435 steps each, s = 1.5, base lr 1e-6
++[<DATE>] GPU free
+ [<DATE>] start uaq_R4_s4 (arm R4, seed 4)
+ DRY RUN: bash <EXP>/s3/arm.sh R4 uaq_R4_s4 435 trainer.test_freq=29 data.seed=4 actor_rollout_ref.rollout.seed=46
+ [<DATE>] end uaq_R4_s4: exit 0
+@@ -13,7 +13,7 @@
+ [<DATE>] start uaq_R5_s5 (arm R5, seed 5)
+ DRY RUN: bash <EXP>/s3/arm.sh R5 uaq_R5_s5 435 trainer.test_freq=29 data.seed=5 actor_rollout_ref.rollout.seed=47
+ [<DATE>] end uaq_R5_s5: exit 0
+-[<DATE>] seeds 4-5 finished
++[<DATE>] UAQ queue (seeds45) finished
+ no run in progress
+ uaq_R4_s4: not started
+ uaq_R5_s4: not started

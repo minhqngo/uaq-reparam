@@ -1,0 +1,40 @@
+#!/usr/bin/env bash
+# A stand-in interpreter for the launch traces (trace.sh): records its arguments and, where VeRL's trainer would start,
+# the environment the run would see; runs the real Python only for the small helpers whose output the scripts use
+# (-c one-liners, python -m qurl.int8_w8a8). Hugging Face downloads and package-version probes get fixed answers, and
+# with FAKE_OUT_DIRS=1 the --out argument is created as the real script would: a JSON file (a scorer's result), or a
+# folder (a training run's). TRACE_LOG and REAL_PY come from trace.sh.
+{ printf 'PY'; printf ' %s' "$@"; printf '\n'; } >> "$TRACE_LOG"
+winpath() { if [ -n "$1" ] && command -v cygpath > /dev/null; then cygpath -wp "$1"; else printf '%s' "$1"; fi; }
+if [ "${FAKE_OUT_DIRS:-0}" = 1 ]; then
+  prev=""
+  for a in "$@"; do
+    if [ "$prev" = --out ]; then
+      case "$(basename "$a")" in
+        *.json) mkdir -p "$(dirname "$a")"; echo '{"fake": "result"}' > "$a" ;;
+        *.*) ;;
+        *) mkdir -p "$a" ;;
+      esac
+    fi
+    prev=$a
+  done
+fi
+case "${1:-}" in
+  -m)
+    case "${2:-}" in
+      verl.trainer.main_ppo)
+        env | grep -E '^(QURL_|VERL_FILE_LOGGER_PATH|PYTHONUNBUFFERED|VLLM_|CUDA_VISIBLE_DEVICES)' | LC_ALL=C sort \
+          | sed 's/^/ENV /' >> "$TRACE_LOG"
+        printf 'ENV PYTHONPATH=%s\n' "${PYTHONPATH:-}" >> "$TRACE_LOG"
+        echo "fake main_ppo"; exit 0 ;;
+      qurl.int8_w8a8) PYTHONPATH=$(winpath "${PYTHONPATH:-}") exec "$REAL_PY" "$@" ;;
+    esac ;;
+  -c)
+    case "${2:-}" in
+      *snapshot_download*) echo "$HOME/hf/snapshot"; exit 0 ;;
+      *__version__*) echo "fake versions"; exit 0 ;;
+    esac
+    PYTHONPATH=$(winpath "${PYTHONPATH:-}") exec "$REAL_PY" "$@" ;;
+esac
+echo "fake python $*"
+exit 0

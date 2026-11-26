@@ -1,0 +1,39 @@
+--- as-run/x1_run
++++ new/x1_run
+@@ -1,8 +1,8 @@
+ PY -c from huggingface_hub import snapshot_download as s; print(s('Qwen/Qwen2.5-0.5B-Instruct', local_files_only=True))
+-PY <EXP>/rev/score_gsm8k.py --model ~/hf/snapshot --format bf16 --out <EXP>/rev/results/x1_base/orig_bf16.json
+-PY <EXP>/rev/score_gsm8k.py --model ~/hf/snapshot --format int8 --out <EXP>/rev/results/x1_base/orig_int8.json
+-PY <EXP>/rev/score_gsm8k.py --model ~/qurl/models/qwen0.5b-instruct-uaq1.5 --format bf16 --out <EXP>/rev/results/x1_base/uaq1.5_bf16.json --tokenizer ~/hf/snapshot
+-PY <EXP>/rev/score_gsm8k.py --model ~/qurl/models/qwen0.5b-instruct-uaq1.5 --format int8 --out <EXP>/rev/results/x1_base/uaq1.5_int8.json --tokenizer ~/hf/snapshot
++PY <EXP>/rev/score_gsm8k.py --model ~/hf/snapshot --format bf16 --out <EXP>/rev/results/x1_base/orig_bf16.json --data ~/data/gsm8k/test.parquet
++PY <EXP>/rev/score_gsm8k.py --model ~/hf/snapshot --format int8 --out <EXP>/rev/results/x1_base/orig_int8.json --data ~/data/gsm8k/test.parquet
++PY <EXP>/rev/score_gsm8k.py --model ~/qurl/models/qwen0.5b-instruct-uaq1.5 --format bf16 --out <EXP>/rev/results/x1_base/uaq1.5_bf16.json --data ~/data/gsm8k/test.parquet --tokenizer ~/hf/snapshot
++PY <EXP>/rev/score_gsm8k.py --model ~/qurl/models/qwen0.5b-instruct-uaq1.5 --format int8 --out <EXP>/rev/results/x1_base/uaq1.5_int8.json --data ~/data/gsm8k/test.parquet --tokenizer ~/hf/snapshot
+ == stdout
+ [<DATE>] orig_bf16.json: scored 
+ [<DATE>] orig_int8.json: scored 
+@@ -14,19 +14,19 @@
+ {"fake": "result"}
+ == file ./rev/results/x1_base/orig_bf16.json.kernel
+ == file ./rev/results/x1_base/orig_bf16.json.log
+-fake python <EXP>/rev/score_gsm8k.py --model ~/hf/snapshot --format bf16 --out <EXP>/rev/results/x1_base/orig_bf16.json
++fake python <EXP>/rev/score_gsm8k.py --model ~/hf/snapshot --format bf16 --out <EXP>/rev/results/x1_base/orig_bf16.json --data ~/data/gsm8k/test.parquet
+ == file ./rev/results/x1_base/orig_int8.json
+ {"fake": "result"}
+ == file ./rev/results/x1_base/orig_int8.json.kernel
+ == file ./rev/results/x1_base/orig_int8.json.log
+-fake python <EXP>/rev/score_gsm8k.py --model ~/hf/snapshot --format int8 --out <EXP>/rev/results/x1_base/orig_int8.json
++fake python <EXP>/rev/score_gsm8k.py --model ~/hf/snapshot --format int8 --out <EXP>/rev/results/x1_base/orig_int8.json --data ~/data/gsm8k/test.parquet
+ == file ./rev/results/x1_base/uaq1.5_bf16.json
+ {"fake": "result"}
+ == file ./rev/results/x1_base/uaq1.5_bf16.json.kernel
+ == file ./rev/results/x1_base/uaq1.5_bf16.json.log
+-fake python <EXP>/rev/score_gsm8k.py --model ~/qurl/models/qwen0.5b-instruct-uaq1.5 --format bf16 --out <EXP>/rev/results/x1_base/uaq1.5_bf16.json --tokenizer ~/hf/snapshot
++fake python <EXP>/rev/score_gsm8k.py --model ~/qurl/models/qwen0.5b-instruct-uaq1.5 --format bf16 --out <EXP>/rev/results/x1_base/uaq1.5_bf16.json --data ~/data/gsm8k/test.parquet --tokenizer ~/hf/snapshot
+ == file ./rev/results/x1_base/uaq1.5_int8.json
+ {"fake": "result"}
+ == file ./rev/results/x1_base/uaq1.5_int8.json.kernel
+ == file ./rev/results/x1_base/uaq1.5_int8.json.log
+-fake python <EXP>/rev/score_gsm8k.py --model ~/qurl/models/qwen0.5b-instruct-uaq1.5 --format int8 --out <EXP>/rev/results/x1_base/uaq1.5_int8.json --tokenizer ~/hf/snapshot
++fake python <EXP>/rev/score_gsm8k.py --model ~/qurl/models/qwen0.5b-instruct-uaq1.5 --format int8 --out <EXP>/rev/results/x1_base/uaq1.5_int8.json --data ~/data/gsm8k/test.parquet --tokenizer ~/hf/snapshot

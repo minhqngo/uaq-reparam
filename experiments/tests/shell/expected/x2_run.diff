@@ -1,0 +1,41 @@
+--- as-run/x2_run
++++ new/x2_run
+@@ -1,10 +1,10 @@
+ PY -c from huggingface_hub import snapshot_download as s; print(s('Qwen/Qwen2.5-0.5B-Instruct', local_files_only=True))
+ PY <EXP>/rev/merge_fp32.py e2 <EXP>/e2/results/r/dumps/full 1 <EXP>/rev/tmp/x2_sync0001 --base Qwen/Qwen2.5-0.5B-Instruct --require-fp32
+-PY <EXP>/rev/score_gsm8k.py --model <EXP>/rev/tmp/x2_sync0001 --format bf16 --out <EXP>/rev/results/x2_e2dumps/sync0001_bf16.json --tokenizer ~/hf/snapshot
+-PY <EXP>/rev/score_gsm8k.py --model <EXP>/rev/tmp/x2_sync0001 --format int8 --out <EXP>/rev/results/x2_e2dumps/sync0001_int8.json --tokenizer ~/hf/snapshot
++PY <EXP>/rev/score_gsm8k.py --model <EXP>/rev/tmp/x2_sync0001 --format bf16 --out <EXP>/rev/results/x2_e2dumps/sync0001_bf16.json --data ~/data/gsm8k/test.parquet --tokenizer ~/hf/snapshot
++PY <EXP>/rev/score_gsm8k.py --model <EXP>/rev/tmp/x2_sync0001 --format int8 --out <EXP>/rev/results/x2_e2dumps/sync0001_int8.json --data ~/data/gsm8k/test.parquet --tokenizer ~/hf/snapshot
+ PY <EXP>/rev/merge_fp32.py e2 <EXP>/e2/results/r/dumps/full 436 <EXP>/rev/tmp/x2_sync0436 --base Qwen/Qwen2.5-0.5B-Instruct --require-fp32
+-PY <EXP>/rev/score_gsm8k.py --model <EXP>/rev/tmp/x2_sync0436 --format bf16 --out <EXP>/rev/results/x2_e2dumps/sync0436_bf16.json --tokenizer ~/hf/snapshot
+-PY <EXP>/rev/score_gsm8k.py --model <EXP>/rev/tmp/x2_sync0436 --format int8 --out <EXP>/rev/results/x2_e2dumps/sync0436_int8.json --tokenizer ~/hf/snapshot
++PY <EXP>/rev/score_gsm8k.py --model <EXP>/rev/tmp/x2_sync0436 --format bf16 --out <EXP>/rev/results/x2_e2dumps/sync0436_bf16.json --data ~/data/gsm8k/test.parquet --tokenizer ~/hf/snapshot
++PY <EXP>/rev/score_gsm8k.py --model <EXP>/rev/tmp/x2_sync0436 --format int8 --out <EXP>/rev/results/x2_e2dumps/sync0436_int8.json --data ~/data/gsm8k/test.parquet --tokenizer ~/hf/snapshot
+ == stdout
+ [<DATE>] X2: 2 full syncs in <EXP>/e2/results/r/dumps/full
+ fake python <EXP>/rev/merge_fp32.py e2 <EXP>/e2/results/r/dumps/full 1 <EXP>/rev/tmp/x2_sync0001 --base Qwen/Qwen2.5-0.5B-Instruct --require-fp32
+@@ -23,19 +23,19 @@
+ {"fake": "result"}
+ == file ./rev/results/x2_e2dumps/sync0001_bf16.json.kernel
+ == file ./rev/results/x2_e2dumps/sync0001_bf16.json.log
+-fake python <EXP>/rev/score_gsm8k.py --model <EXP>/rev/tmp/x2_sync0001 --format bf16 --out <EXP>/rev/results/x2_e2dumps/sync0001_bf16.json --tokenizer ~/hf/snapshot
++fake python <EXP>/rev/score_gsm8k.py --model <EXP>/rev/tmp/x2_sync0001 --format bf16 --out <EXP>/rev/results/x2_e2dumps/sync0001_bf16.json --data ~/data/gsm8k/test.parquet --tokenizer ~/hf/snapshot
+ == file ./rev/results/x2_e2dumps/sync0001_int8.json
+ {"fake": "result"}
+ == file ./rev/results/x2_e2dumps/sync0001_int8.json.kernel
+ == file ./rev/results/x2_e2dumps/sync0001_int8.json.log
+-fake python <EXP>/rev/score_gsm8k.py --model <EXP>/rev/tmp/x2_sync0001 --format int8 --out <EXP>/rev/results/x2_e2dumps/sync0001_int8.json --tokenizer ~/hf/snapshot
++fake python <EXP>/rev/score_gsm8k.py --model <EXP>/rev/tmp/x2_sync0001 --format int8 --out <EXP>/rev/results/x2_e2dumps/sync0001_int8.json --data ~/data/gsm8k/test.parquet --tokenizer ~/hf/snapshot
+ == file ./rev/results/x2_e2dumps/sync0436_bf16.json
+ {"fake": "result"}
+ == file ./rev/results/x2_e2dumps/sync0436_bf16.json.kernel
+ == file ./rev/results/x2_e2dumps/sync0436_bf16.json.log
+-fake python <EXP>/rev/score_gsm8k.py --model <EXP>/rev/tmp/x2_sync0436 --format bf16 --out <EXP>/rev/results/x2_e2dumps/sync0436_bf16.json --tokenizer ~/hf/snapshot
++fake python <EXP>/rev/score_gsm8k.py --model <EXP>/rev/tmp/x2_sync0436 --format bf16 --out <EXP>/rev/results/x2_e2dumps/sync0436_bf16.json --data ~/data/gsm8k/test.parquet --tokenizer ~/hf/snapshot
+ == file ./rev/results/x2_e2dumps/sync0436_int8.json
+ {"fake": "result"}
+ == file ./rev/results/x2_e2dumps/sync0436_int8.json.kernel
+ == file ./rev/results/x2_e2dumps/sync0436_int8.json.log
+-fake python <EXP>/rev/score_gsm8k.py --model <EXP>/rev/tmp/x2_sync0436 --format int8 --out <EXP>/rev/results/x2_e2dumps/sync0436_int8.json --tokenizer ~/hf/snapshot
++fake python <EXP>/rev/score_gsm8k.py --model <EXP>/rev/tmp/x2_sync0436 --format int8 --out <EXP>/rev/results/x2_e2dumps/sync0436_int8.json --data ~/data/gsm8k/test.parquet --tokenizer ~/hf/snapshot

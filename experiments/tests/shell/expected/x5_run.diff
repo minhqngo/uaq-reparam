@@ -1,0 +1,95 @@
+--- as-run/x5_run
++++ new/x5_run
+@@ -1,13 +1,17 @@
+-PY -c import json, sys; print(json.dumps({"quantization_config": json.load(open(sys.argv[1]))}, separators=(",", ":"))) <EXP>/s3/qurl_verl/int8_w8a8_config.json
+-PY -m verl.trainer.main_ppo data.train_files=~/data/gsm8k/train.parquet data.val_files=~/data/gsm8k/test.parquet data.train_batch_size=256 data.max_prompt_length=320 data.max_response_length=512 actor_rollout_ref.model.path=Qwen/Qwen2.5-0.5B-Instruct +actor_rollout_ref.model.override_config.attn_implementation=sdpa actor_rollout_ref.model.use_remove_padding=False actor_rollout_ref.actor.optim.lr=1e-6 actor_rollout_ref.actor.entropy_coeff=0.001 actor_rollout_ref.actor.ppo_mini_batch_size=64 actor_rollout_ref.actor.ppo_micro_batch_size_per_gpu=8 actor_rollout_ref.rollout.name=vllm actor_rollout_ref.rollout.tensor_model_parallel_size=1 actor_rollout_ref.rollout.gpu_memory_utilization=0.4 actor_rollout_ref.rollout.log_prob_micro_batch_size_per_gpu=16 actor_rollout_ref.ref.log_prob_micro_batch_size_per_gpu=16 critic.model.path=Qwen/Qwen2.5-0.5B-Instruct +critic.model.override_config.attn_implementation=sdpa critic.model.use_remove_padding=False critic.optim.lr=1e-5 critic.ppo_micro_batch_size_per_gpu=16 algorithm.use_kl_in_reward=True algorithm.kl_ctrl.kl_coef=0.001 trainer.n_gpus_per_node=1 trainer.nnodes=1 trainer.total_epochs=15 trainer.total_training_steps=29 trainer.val_before_train=False trainer.test_freq=29 trainer.save_freq=-1 trainer.logger=["console","file"] trainer.project_name=qurl_s3 trainer.experiment_name=rev_x5_R5_s6 ray_kwargs.ray_init.runtime_env.py_executable=~/venvs/verl/bin/python actor_rollout_ref.model.external_lib=qurl_verl actor_rollout_ref.actor.policy_loss.loss_mode=qurl_acr algorithm.rollout_correction.rollout_is=token algorithm.rollout_correction.rollout_is_threshold=1e30 +actor_rollout_ref.rollout.engine_kwargs.vllm.quantization=compressed-tensors +actor_rollout_ref.rollout.engine_kwargs.vllm.hf_overrides='{"quantization_config":{"quant_method":"compressed-tensors","format":"int-quantized","quantization_status":"compressed","ignore":["lm_head"],"config_groups":{"group_0":{"targets":["Linear"],"format":"int-quantized","weights":{"num_bits":8,"type":"int","symmetric":true,"strategy":"channel","dynamic":false,"group_size":null,"observer":"memoryless_minmax"},"input_activations":{"num_bits":8,"type":"int","symmetric":true,"strategy":"token","dynamic":true,"group_size":null},"output_activations":null}},"kv_cache_scheme":null,"sparsity_config":{},"transform_config":{},"global_compression_ratio":null,"moe_sparsity_config":null,"version":"0.20.1"}}' +actor_rollout_ref.rollout.engine_kwargs.vllm.worker_extension_cls=qurl_verl.int8_rollout.QuRLWorkerExtension actor_rollout_ref.model.external_lib=qurl_verl actor_rollout_ref.actor.strategy=fsdp2 actor_rollout_ref.actor.optim.lr=1e-6 trainer.test_freq=29 data.seed=6 actor_rollout_ref.rollout.seed=48
++PY -m qurl.int8_w8a8 hf-overrides
++PY -m verl.trainer.main_ppo data.train_files=~/data/gsm8k/train.parquet data.val_files=~/data/gsm8k/test.parquet data.train_batch_size=256 data.max_prompt_length=320 data.max_response_length=512 actor_rollout_ref.model.path=Qwen/Qwen2.5-0.5B-Instruct +actor_rollout_ref.model.override_config.attn_implementation=sdpa actor_rollout_ref.model.use_remove_padding=False actor_rollout_ref.actor.optim.lr=1e-6 actor_rollout_ref.actor.entropy_coeff=0.001 actor_rollout_ref.actor.ppo_mini_batch_size=64 actor_rollout_ref.actor.ppo_micro_batch_size_per_gpu=8 actor_rollout_ref.rollout.name=vllm actor_rollout_ref.rollout.tensor_model_parallel_size=1 actor_rollout_ref.rollout.gpu_memory_utilization=0.4 actor_rollout_ref.rollout.log_prob_micro_batch_size_per_gpu=16 actor_rollout_ref.ref.log_prob_micro_batch_size_per_gpu=16 critic.model.path=Qwen/Qwen2.5-0.5B-Instruct +critic.model.override_config.attn_implementation=sdpa critic.model.use_remove_padding=False critic.optim.lr=1e-5 critic.ppo_micro_batch_size_per_gpu=16 algorithm.use_kl_in_reward=True algorithm.kl_ctrl.kl_coef=0.001 trainer.n_gpus_per_node=1 trainer.nnodes=1 trainer.total_epochs=15 trainer.total_training_steps=29 trainer.val_before_train=False trainer.test_freq=29 trainer.save_freq=-1 trainer.logger=["console","file"] trainer.project_name=qurl_s3 trainer.experiment_name=rev_x5_R5_s6 ray_kwargs.ray_init.runtime_env.py_executable=~/venvs/verl/bin/python actor_rollout_ref.model.external_lib=qurl.verl actor_rollout_ref.actor.policy_loss.loss_mode=qurl_acr algorithm.rollout_correction.rollout_is=token algorithm.rollout_correction.rollout_is_threshold=1e30 +actor_rollout_ref.rollout.engine_kwargs.vllm.quantization=compressed-tensors +actor_rollout_ref.rollout.engine_kwargs.vllm.hf_overrides='{"quantization_config":{"quant_method":"compressed-tensors","format":"int-quantized","quantization_status":"compressed","ignore":["lm_head"],"config_groups":{"group_0":{"targets":["Linear"],"format":"int-quantized","weights":{"num_bits":8,"type":"int","symmetric":true,"strategy":"channel","dynamic":false,"group_size":null,"observer":"memoryless_minmax"},"input_activations":{"num_bits":8,"type":"int","symmetric":true,"strategy":"token","dynamic":true,"group_size":null},"output_activations":null}},"kv_cache_scheme":null,"sparsity_config":{},"transform_config":{},"global_compression_ratio":null,"moe_sparsity_config":null,"version":"0.20.1"}}' +actor_rollout_ref.rollout.engine_kwargs.vllm.worker_extension_cls=qurl.verl.int8_rollout.QuRLWorkerExtension actor_rollout_ref.model.external_lib=qurl.verl actor_rollout_ref.actor.strategy=fsdp2 actor_rollout_ref.actor.optim.lr=1e-6 trainer.test_freq=29 data.seed=6 actor_rollout_ref.rollout.seed=48
+ ENV PYTHONUNBUFFERED=1
++ENV QURL_CLIP_NORM=fp32
++ENV QURL_EXP=<EXP>
+ ENV QURL_INT8_DUMP_DIR=<EXP>/s3/results/rev_x5_R5_s6/int8_dump
+ ENV QURL_OPT=r5
++ENV QURL_REFIT_S3_COMPAT=1
+ ENV QURL_S=1.5
++ENV QURL_SRC=<QURL_SRC>
+ ENV QURL_TIS_C=2.0
+ ENV VERL_FILE_LOGGER_PATH=<EXP>/s3/results/rev_x5_R5_s6/metrics.jsonl
+ ENV VLLM_USE_FLASHINFER_SAMPLER=0
+-ENV PYTHONPATH=<EXP>/s3:<EXP>/s3
++ENV PYTHONPATH=<QURL_SRC>
+ PY <EXP>/s3/summarize_pilot.py <EXP>/s3/results/rev_x5_R5_s6
+ PY - <EXP>/rev/results/x5/rev_x5_R5_s6/metrics.jsonl
+ == stdout
+@@ -51,14 +55,14 @@
+ trainer.project_name=qurl_s3
+ trainer.experiment_name=rev_x5_R5_s6
+ ray_kwargs.ray_init.runtime_env.py_executable=~/venvs/verl/bin/python
+-actor_rollout_ref.model.external_lib=qurl_verl
++actor_rollout_ref.model.external_lib=qurl.verl
+ actor_rollout_ref.actor.policy_loss.loss_mode=qurl_acr
+ algorithm.rollout_correction.rollout_is=token
+ algorithm.rollout_correction.rollout_is_threshold=1e30
+ +actor_rollout_ref.rollout.engine_kwargs.vllm.quantization=compressed-tensors
+ +actor_rollout_ref.rollout.engine_kwargs.vllm.hf_overrides='{"quantization_config":{"quant_method":"compressed-tensors","format":"int-quantized","quantization_status":"compressed","ignore":["lm_head"],"config_groups":{"group_0":{"targets":["Linear"],"format":"int-quantized","weights":{"num_bits":8,"type":"int","symmetric":true,"strategy":"channel","dynamic":false,"group_size":null,"observer":"memoryless_minmax"},"input_activations":{"num_bits":8,"type":"int","symmetric":true,"strategy":"token","dynamic":true,"group_size":null},"output_activations":null}},"kv_cache_scheme":null,"sparsity_config":{},"transform_config":{},"global_compression_ratio":null,"moe_sparsity_config":null,"version":"0.20.1"}}'
+-+actor_rollout_ref.rollout.engine_kwargs.vllm.worker_extension_cls=qurl_verl.int8_rollout.QuRLWorkerExtension
+-actor_rollout_ref.model.external_lib=qurl_verl
+++actor_rollout_ref.rollout.engine_kwargs.vllm.worker_extension_cls=qurl.verl.int8_rollout.QuRLWorkerExtension
++actor_rollout_ref.model.external_lib=qurl.verl
+ actor_rollout_ref.actor.strategy=fsdp2
+ actor_rollout_ref.actor.optim.lr=1e-6
+ trainer.test_freq=29
+@@ -70,7 +74,7 @@
+ [<DATE>] rev_x5_R5_s6 done
+ == file ./rev/results/x5/rev_x5_R5_s6/arm.txt
+ arm R5 (rollout: pilot.sh ARM=R3) | QURL_OPT=r5 | QURL_S=1.5 | BASE_LR=1e-6
+-arm overrides: actor_rollout_ref.model.external_lib=qurl_verl actor_rollout_ref.actor.strategy=fsdp2 actor_rollout_ref.actor.optim.lr=1e-6
++arm overrides: actor_rollout_ref.model.external_lib=qurl.verl actor_rollout_ref.actor.strategy=fsdp2 actor_rollout_ref.actor.optim.lr=1e-6
+ == file ./rev/results/x5/rev_x5_R5_s6/done
+ == file ./rev/results/x5/rev_x5_R5_s6/env.txt
+ == S3 rev_x5_R5_s6: arm R3, 29 steps <DATE>
+@@ -112,14 +116,14 @@
+ trainer.project_name=qurl_s3
+ trainer.experiment_name=rev_x5_R5_s6
+ ray_kwargs.ray_init.runtime_env.py_executable=~/venvs/verl/bin/python
+-actor_rollout_ref.model.external_lib=qurl_verl
++actor_rollout_ref.model.external_lib=qurl.verl
+ actor_rollout_ref.actor.policy_loss.loss_mode=qurl_acr
+ algorithm.rollout_correction.rollout_is=token
+ algorithm.rollout_correction.rollout_is_threshold=1e30
+ +actor_rollout_ref.rollout.engine_kwargs.vllm.quantization=compressed-tensors
+ +actor_rollout_ref.rollout.engine_kwargs.vllm.hf_overrides='{"quantization_config":{"quant_method":"compressed-tensors","format":"int-quantized","quantization_status":"compressed","ignore":["lm_head"],"config_groups":{"group_0":{"targets":["Linear"],"format":"int-quantized","weights":{"num_bits":8,"type":"int","symmetric":true,"strategy":"channel","dynamic":false,"group_size":null,"observer":"memoryless_minmax"},"input_activations":{"num_bits":8,"type":"int","symmetric":true,"strategy":"token","dynamic":true,"group_size":null},"output_activations":null}},"kv_cache_scheme":null,"sparsity_config":{},"transform_config":{},"global_compression_ratio":null,"moe_sparsity_config":null,"version":"0.20.1"}}'
+-+actor_rollout_ref.rollout.engine_kwargs.vllm.worker_extension_cls=qurl_verl.int8_rollout.QuRLWorkerExtension
+-actor_rollout_ref.model.external_lib=qurl_verl
+++actor_rollout_ref.rollout.engine_kwargs.vllm.worker_extension_cls=qurl.verl.int8_rollout.QuRLWorkerExtension
++actor_rollout_ref.model.external_lib=qurl.verl
+ actor_rollout_ref.actor.strategy=fsdp2
+ actor_rollout_ref.actor.optim.lr=1e-6
+ trainer.test_freq=29
+@@ -129,7 +133,7 @@
+ fake python <EXP>/s3/summarize_pilot.py <EXP>/s3/results/rev_x5_R5_s6
+ == file ./s3/results/rev_x5_R5_s6/arm.txt
+ arm R5 (rollout: pilot.sh ARM=R3) | QURL_OPT=r5 | QURL_S=1.5 | BASE_LR=1e-6
+-arm overrides: actor_rollout_ref.model.external_lib=qurl_verl actor_rollout_ref.actor.strategy=fsdp2 actor_rollout_ref.actor.optim.lr=1e-6
++arm overrides: actor_rollout_ref.model.external_lib=qurl.verl actor_rollout_ref.actor.strategy=fsdp2 actor_rollout_ref.actor.optim.lr=1e-6
+ == file ./s3/results/rev_x5_R5_s6/env.txt
+ == S3 rev_x5_R5_s6: arm R3, 29 steps <DATE>
+ FAKE-GPU, 0, 0 MiB
+@@ -170,14 +174,14 @@
+ trainer.project_name=qurl_s3
+ trainer.experiment_name=rev_x5_R5_s6
+ ray_kwargs.ray_init.runtime_env.py_executable=~/venvs/verl/bin/python
+-actor_rollout_ref.model.external_lib=qurl_verl
++actor_rollout_ref.model.external_lib=qurl.verl
+ actor_rollout_ref.actor.policy_loss.loss_mode=qurl_acr
+ algorithm.rollout_correction.rollout_is=token
+ algorithm.rollout_correction.rollout_is_threshold=1e30
+ +actor_rollout_ref.rollout.engine_kwargs.vllm.quantization=compressed-tensors
+ +actor_rollout_ref.rollout.engine_kwargs.vllm.hf_overrides='{"quantization_config":{"quant_method":"compressed-tensors","format":"int-quantized","quantization_status":"compressed","ignore":["lm_head"],"config_groups":{"group_0":{"targets":["Linear"],"format":"int-quantized","weights":{"num_bits":8,"type":"int","symmetric":true,"strategy":"channel","dynamic":false,"group_size":null,"observer":"memoryless_minmax"},"input_activations":{"num_bits":8,"type":"int","symmetric":true,"strategy":"token","dynamic":true,"group_size":null},"output_activations":null}},"kv_cache_scheme":null,"sparsity_config":{},"transform_config":{},"global_compression_ratio":null,"moe_sparsity_config":null,"version":"0.20.1"}}'
+-+actor_rollout_ref.rollout.engine_kwargs.vllm.worker_extension_cls=qurl_verl.int8_rollout.QuRLWorkerExtension
+-actor_rollout_ref.model.external_lib=qurl_verl
+++actor_rollout_ref.rollout.engine_kwargs.vllm.worker_extension_cls=qurl.verl.int8_rollout.QuRLWorkerExtension
++actor_rollout_ref.model.external_lib=qurl.verl
+ actor_rollout_ref.actor.strategy=fsdp2
+ actor_rollout_ref.actor.optim.lr=1e-6
+ trainer.test_freq=29

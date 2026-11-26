@@ -1,0 +1,23 @@
+--- as-run/q_s3_dry
++++ new/q_s3_dry
+@@ -1,8 +1,8 @@
+ == stdout
+-[<DATE>] UAQ queue: 18 runs, 435 steps each, s = 1.5, base lr 1e-6
++[<DATE>] UAQ queue (main): 18 runs, 435 steps each, s = 1.5, base lr 1e-6
+ [<DATE>] GPU free
+-[<DATE>] running R5's exactness check (r5_check.sh)
+-DRY RUN: bash <EXP>/s3/r5_check.sh
++[<DATE>] running R5's exactness check (common/r5_check.sh gsm8k)
++DRY RUN: bash <EXP>/common/r5_check.sh gsm8k
+ [<DATE>] start uaq_R3_s1 (arm R3, seed 1)
+ DRY RUN: bash <EXP>/s3/arm.sh R3 uaq_R3_s1 435 trainer.test_freq=29 data.seed=1 actor_rollout_ref.rollout.seed=43
+ [<DATE>] end uaq_R3_s1: exit 0
+@@ -57,7 +57,7 @@
+ [<DATE>] start uaq_R6_s3 (arm R6, seed 3)
+ DRY RUN: bash <EXP>/s3/arm.sh R6 uaq_R6_s3 435 trainer.test_freq=29 data.seed=3 actor_rollout_ref.rollout.seed=45
+ [<DATE>] end uaq_R6_s3: exit 0
+-[<DATE>] UAQ queue finished
++[<DATE>] UAQ queue (main) finished
+ no run in progress
+ uaq_R3_s1: not started
+ uaq_R4_s1: not started

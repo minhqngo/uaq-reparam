@@ -1,0 +1,35 @@
+--- as-run/rev_preflight
++++ new/rev_preflight
+@@ -15,10 +15,10 @@
+   OK   <EXP>/s3/arm.sh
+   OK   <EXP>/s3/pilot.sh
+   OK   <EXP>/s3/progress.sh
+-  OK   <EXP>/s3/qurl_verl/int8_rollout.py
+-  OK   <EXP>/s3/qurl_verl/r5_optim.py
+-  OK   <EXP>/s3/qurl_verl/acr.py
+-  OK   <EXP>/s3/qurl_verl/int8_w8a8_config.json
++  OK   <QURL_SRC>/qurl/verl/int8_rollout.py
++  OK   <QURL_SRC>/qurl/verl/r5_optim.py
++  OK   <QURL_SRC>/qurl/verl/acr.py
++  OK   <QURL_SRC>/qurl/int8_w8a8_config.json
+   OK   <EXP>/s2/s2_train.py
+   OK   <EXP>/e0/e0_logprobs.py
+   OK   <EXP>/e0/make_uaq_checkpoints.py
+@@ -53,13 +53,13 @@
+   OK   model cached: Qwen/Qwen2.5-Math-1.5B
+   OK   model cached: Qwen/Qwen2.5-Math-7B
+ == Earlier results reused
+-  MISS E2 full dumps (~/qurl/e2/results/*/dumps/full): X2 will be skipped
++  MISS E2 full dumps (experiments/e2/results/*/dumps/full): X2 will be skipped
+   OK   S1 responses: qwen0.5b-instruct
+-  MISS S1 score files: qwen0.5b-instruct (the on-server X6/X7 reports need them; the laptop's copies suffice)
++  MISS S1 score files: qwen0.5b-instruct (the X6/X7 reports need them)
+   OK   S1 responses: math1.5b
+-  MISS S1 score files: math1.5b (the on-server X6/X7 reports need them; the laptop's copies suffice)
++  MISS S1 score files: math1.5b (the X6/X7 reports need them)
+   OK   S1 responses: math7b
+-  MISS S1 score files: math7b (the on-server X6/X7 reports need them; the laptop's copies suffice)
++  MISS S1 score files: math7b (the X6/X7 reports need them)
+   OK   S1 work dir: ~/e0_work/math1.5b/ (int8_w8a8_orig uaq_s1.5 )
+   OK   S1 work dir: ~/e0_work/qwen0.5b-instruct/ (int8_w8a8_orig int8_w8a8_s1.5 int8_w8a8_s2 uaq_s1.5 uaq_s2 )
+   OK   S1 work dir: ~/e0_work/t1/ (uaq_s2 )

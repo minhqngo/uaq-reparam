@@ -1,0 +1,24 @@
+--- as-run/x4_run
++++ new/x4_run
+@@ -10,9 +10,9 @@
+ == stdout
+ == X4 start <DATE>: 50 steps per arm; arms: R4 R5 R5p R4_repeat R5_seed1 R4p R5_seed1_full; results: <EXP>/rev/results/x4_rounding
+ FAKE-GPU, 0, 0 MiB
+-fc9b7dc429e93455dda021b26cdf549dc83ebad985a9b4746cf8e286fb0b0780 *x4_train.py
++d4837464406db7e4319bc1acb70458924cc09df05e58dd0aad164ef0cb321ef6 *x4_train.py
+ 8a563bd245fe91833b7cd1a12664dce7ef1d523dee972d09d765a61b73c972bd *x4_analysis.py
+-0c24264a92bf16183f4b99a631021209841f1fee19286473dbaefdd324c0df3f *x4_run.sh
++3e8fb78e00f7c85b3b0c7d3dc8bc3674144d6525201836640870607d404252a9 *x4_run.sh
+ 86d57c5f28c5de3cb7fff30a137f193ee930ef65ebda664dc2ae5e3346f59f71 *<EXP>/s2/s2_train.py
+ -- probe set <DATE>
+ fake python -u <EXP>/rev/x4_train.py --make-probe --probe <EXP>/rev/results/x4_rounding/probe.npz --data <EXP>/rev/results/x4_rounding/gsm8k_train.jsonl
+@@ -67,7 +67,7 @@
+ == file ./rev/results/x4_rounding/probe.log
+ fake python -u <EXP>/rev/x4_train.py --make-probe --probe <EXP>/rev/results/x4_rounding/probe.npz --data <EXP>/rev/results/x4_rounding/gsm8k_train.jsonl
+ == file ./rev/results/x4_rounding/sha256.txt
+-fc9b7dc429e93455dda021b26cdf549dc83ebad985a9b4746cf8e286fb0b0780 *x4_train.py
++d4837464406db7e4319bc1acb70458924cc09df05e58dd0aad164ef0cb321ef6 *x4_train.py
+ 8a563bd245fe91833b7cd1a12664dce7ef1d523dee972d09d765a61b73c972bd *x4_analysis.py
+-0c24264a92bf16183f4b99a631021209841f1fee19286473dbaefdd324c0df3f *x4_run.sh
++3e8fb78e00f7c85b3b0c7d3dc8bc3674144d6525201836640870607d404252a9 *x4_run.sh
+ 86d57c5f28c5de3cb7fff30a137f193ee930ef65ebda664dc2ae5e3346f59f71 *<EXP>/s2/s2_train.py

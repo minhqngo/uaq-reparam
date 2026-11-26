@@ -1,0 +1,3 @@
+# Keep LF line endings in the working tree on every platform, whatever core.autocrlf says:
+# the shell scripts run on Linux, and the frozen files are checked by SHA-256.
+* text=auto eol=lf
